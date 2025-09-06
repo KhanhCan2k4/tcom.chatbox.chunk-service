@@ -1,8 +1,8 @@
 from docling.document_converter import DocumentConverter
 import logging
 
-logging.basicConfig(level=logging.DEBUG)
-log = logging.getLogger(__name__)
+# logging.basicConfig(level=logging.DEBUG)
+# log = logging.getLogger(__name__)
 
 class DoclingService:
     def __init__(self):

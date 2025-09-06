@@ -8,7 +8,7 @@ from sqlalchemy.dialects.postgresql import UUID
 from pgvector.sqlalchemy import Vector 
 
 
-Base.metadata.create_all(engine)
+# Base.metadata.create_all(engine)
 
 # models
 class Document(_database.Base):
@@ -41,3 +41,13 @@ class DocumentChunks(_database.Base):
     embedding =  _sql.Column(Vector(3072))
     document_id = _sql.Column(UUID(as_uuid=True), _sql.ForeignKey("documents.id"), nullable=False)
     document = _orm.relationship("Document", back_populates="chunks")
+
+
+if engine is not None:
+    try:
+        Base.metadata.create_all(engine)
+        print("Tables created successfully")
+    except Exception as e:
+        print(f"Failed to create tables")
+else:
+    print("Skipping table creation, engine not available")

@@ -1,14 +1,14 @@
-import app.core.database as _database
 from app.models import DocumentChunks
-from sqlalchemy.orm import Session
 from typing import List, Optional
 # from pgvector.sqlalchemy import L2Distance
 from typing import List, Optional, Tuple
+from app.repository.base_repository import BaseRepository
 
 
-class DocumentChunksRepository:
+class DocumentChunksRepository(BaseRepository):
     def __init__(self):
-        self.db: Session = _database.SessionLocal()
+        # self.db: Session = _database.SessionLocal()
+        super().__init__()
 
     def store(self, document_id: str, content: str, embedding: List[float]) -> DocumentChunks:
         chunk = DocumentChunks(
