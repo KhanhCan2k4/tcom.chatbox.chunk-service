@@ -23,3 +23,10 @@ db_pass_encoded = urllib.parse.quote_plus(db_pass)
 
 DATABASE_URL = f"postgresql://{db_user}:{db_pass_encoded}@{db_host}:{db_port}/{db_name}"
 
+EMBEDDING_FACTORY = os.getenv("EMBEDDING_FACTORY","gemini")
+
+FILE_SECURITY_KEY=os.getenv("FILE_SECURITY_KEY")
+
+BASE_FILE_URL=os.getenv("BASE_FILE_URL")
+
+

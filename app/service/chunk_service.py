@@ -7,3 +7,4 @@ class ChunkService:
             chunk_overlap=100,
         )
         return splitter.split_text(text)
+    

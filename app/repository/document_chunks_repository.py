@@ -1,4 +1,4 @@
-from app.models import DocumentChunks
+from app.models import DocumentChunksModel
 from typing import List, Optional
 # from pgvector.sqlalchemy import L2Distance
 from typing import List, Optional, Tuple
@@ -10,8 +10,8 @@ class DocumentChunksRepository(BaseRepository):
         # self.db: Session = _database.SessionLocal()
         super().__init__()
 
-    def store(self, document_id: str, content: str, embedding: List[float]) -> DocumentChunks:
-        chunk = DocumentChunks(
+    def store(self, document_id: str, content: str, embedding: List[float]) -> DocumentChunksModel:
+        chunk = DocumentChunksModel(
             document_id=document_id,  # gán document_id
             content=content,
             embedding=embedding
@@ -21,12 +21,12 @@ class DocumentChunksRepository(BaseRepository):
         self.db.refresh(chunk)
         return chunk
 
-    def store_all(self, document_id: str, chunks: List[Tuple[str, List[float]]]) -> List[DocumentChunks]:
+    def store_all(self, document_id: str, chunks: List[Tuple[str, List[float]]]) -> List[DocumentChunksModel]:
         """
         chunks: list các tuple (content, embedding)
         """
         objs = [
-            DocumentChunks(
+            DocumentChunksModel(
                 document_id=document_id,  # gán document_id
                 content=c,
                 embedding=e

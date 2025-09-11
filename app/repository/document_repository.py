@@ -1,4 +1,4 @@
-from app.models import Document
+from app.models import DocumentModel
 from app.repository.base_repository import BaseRepository
 
 
@@ -8,7 +8,7 @@ class DocumentRepository(BaseRepository):
         super().__init__()
 
     def find_one(self, document_id: str):
-        return self.db.query(Document).filter(Document.id == document_id).first()
+        return self.db.query(DocumentModel).filter(DocumentModel.id == document_id).first()
 
     def update_status(self, document_id: str, status: int):
         doc = self.find_one(document_id)

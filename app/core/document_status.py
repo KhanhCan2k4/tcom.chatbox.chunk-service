@@ -1,7 +1,7 @@
 from enum import Enum
 
 class DocumentStatus(Enum):
-    PENDING = 0
-    PROCESSING = 1
-    SUCCESS = 2
-    FAIL = 3
+    PENDING = 1
+    PROCESSING = 2
+    DONE = 3
+    FAIL = 4
